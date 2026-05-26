@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Boletim</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --acc:#7c6bff;--acc2:#9c6bff;
+  --bg:#0f0f13;--card:#18181f;--card2:#1e1e28;
+  --green:#4ade80;--yellow:#fbbf24;--red:#f87171;
+  --text:#f0f0ff;--muted:#777;--border:#2a2a38;
+  --hero1:#7c6bff;--hero2:#9c6bff;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;transition:background .3s,color .3s}
+
+/* HEADER */
+.header{padding:20px 16px 0;position:relative;overflow:hidden}
+.header-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.profile-pic{width:50px;height:50px;border-radius:14px;background:var(--card);border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;flex-shrink:0;overflow:hidden;transition:border-color .3s}
+.profile-pic img{width:100%;height:100%;object-fit:cover}
+.header-info{flex:1}
+.student-name{font-family:Syne,sans-serif;font-weight:800;font-size:20px;line-height:1.1;color:var(--text);cursor:pointer}
+.student-meta{font-size:12px;color:rgba(128,128,128,0.7)}
+.streak-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(251,191,36,0.15);color:#fbbf24;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-top:4px}
+.motivacional{background:linear-gradient(135deg,var(--hero1),var(--hero2));border-radius:12px;padding:12px;margin-bottom:12px;font-size:12px;color:#fff;line-height:1.4;font-family:Syne,sans-serif;transition:background .4s}
+.tabs{display:flex;border-bottom:1px solid var(--border);gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;text-align:center;padding:10px 4px;font-family:Syne,sans-serif;font-weight:600;font-size:9px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;min-width:52px}
+.tab.active{color:var(--text);border-bottom-color:var(--acc)}
+.page{display:none;padding:16px}
+.page.active{display:block}
+
+/* CARDS */
+.avg-hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));border-radius:16px;padding:22px 20px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;transition:background .4s}
+.avg-hero::before{content:'';position:absolute;top:-20px;right:-20px;width:110px;height:110px;background:rgba(255,255,255,.08);border-radius:50%}
+.avg-hero::after{content:'';position:absolute;bottom:-30px;left:-20px;width:80px;height:80px;background:rgba(255,255,255,.05);border-radius:50%}
+.avg-label{font-size:11px;opacity:.75;letter-spacing:1.2px;text-transform:uppercase;font-family:Syne,sans-serif;color:#fff}
+.avg-number{font-family:Syne,sans-serif;font-weight:800;font-size:56px;line-height:1;margin:4px 0;color:#fff}
+.avg-status{font-size:13px;opacity:.85;color:#fff}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);transition:background .3s,border-color .3s}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-family:Syne,sans-serif}
+.stat-val{font-family:Syne,sans-serif;font-weight:700;font-size:24px;margin-top:2px}
+.sec-title{font-family:Syne,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+.separator{height:1px;background:var(--border);margin:20px 0}
+
+/* GRADE BARS */
+.grade-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.grade-bar-label{font-size:12px;color:var(--muted);min-width:100px;font-family:Syne,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grade-bar-bg{flex:1;height:8px;background:var(--border);border-radius:8px;overflow:hidden}
+.grade-bar-fill{height:100%;border-radius:8px;transition:width .6s}
+.grade-bar-val{font-family:Syne,sans-serif;font-weight:700;font-size:13px;min-width:30px;text-align:right}
+
+/* SUBJECT CARDS */
+.subject-card{background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden;transition:background .3s,border-color .3s}
+.subject-header{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.subject-icon{width:37px;height:37px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(128,128,128,.08)}
+.subject-name{font-family:Syne,sans-serif;font-weight:600;font-size:14px;flex:1;color:var(--text)}
+.subject-avg{font-family:Syne,sans-serif;font-weight:800;font-size:19px;min-width:38px;text-align:right}
+.chevron{font-size:10px;color:var(--muted);transition:transform .2s;margin-left:4px}
+.subject-body{border-top:1px solid var(--border);padding:13px 14px;display:none}
+.subject-body.open{display:block}
+.bim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.bim-item{text-align:center}
+.bim-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.bim-input{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;color:var(--text);font-family:Syne,sans-serif;font-weight:700;font-size:16px;text-align:center;padding:9px 4px;outline:none;transition:border-color .2s}
+.bim-input:focus{border-color:var(--acc)}
+
+/* ACHIEVEMENTS */
+.achievements-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.achievement{background:var(--card);border-radius:12px;padding:14px;border:1.5px solid var(--border);text-align:center;cursor:pointer;transition:.2s}
+.achievement.locked{opacity:.45}
+.achievement.unlocked{border-color:var(--acc);background:rgba(124,107,255,.08)}
+.achievement-icon{font-size:28px;margin-bottom:6px}
+.achievement-name{font-family:Syne,sans-serif;font-weight:700;font-size:10px;color:var(--text);margin-bottom:2px}
+.achievement-desc{font-size:9px;color:var(--muted)}
+
+/* FORMS */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-family:Syne,sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
+.form-input{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:11px 12px;outline:none;transition:border-color .2s,background .3s}
+.form-input:focus{border-color:var(--acc)}
+.form-select{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 12px;outline:none;transition:background .3s}
+
+/* BUTTONS */
+.btn{width:100%;padding:13px;border-radius:12px;border:none;font-family:Syne,sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:.2s;margin-bottom:10px}
+.btn-primary{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--acc);color:var(--acc)}
+.btn-danger{background:transparent;border:1.5px solid rgba(248,113,113,.4);color:var(--red)}
+.btn-pdf{background:rgba(74,222,128,.1);border:1.5px solid rgba(74,222,128,.3);color:#4ade80;font-family:Syne,sans-serif;font-weight:700;font-size:13px;padding:12px;border-radius:12px;cursor:pointer;width:100%;margin-bottom:10px}
+
+/* PROVAS / TAREFAS */
+.prova-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:10px;display:flex;align-items:center;gap:12px;transition:background .3s}
+.prova-date{font-family:Syne,sans-serif;font-weight:700;font-size:28px;min-width:60px;text-align:center;color:var(--acc)}
+.prova-info{flex:1}
+.prova-materia{font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--text)}
+.prova-dias{font-size:11px;color:var(--muted);margin-top:2px}
+.prova-del{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--red);cursor:pointer;font-size:14px}
+.tarefa-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:10px;display:flex;gap:12px;transition:background .3s}
+.tarefa-check{width:24px;height:24px;border-radius:8px;border:2px solid var(--border);background:transparent;cursor:pointer;flex-shrink:0;transition:.2s;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tarefa-card.done .tarefa-check{background:var(--green);border-color:var(--green);color:#fff}
+.tarefa-card.done .tarefa-text{color:var(--muted);text-decoration:line-through}
+.tarefa-info{flex:1}
+.tarefa-text{font-family:Syne,sans-serif;font-weight:600;font-size:13px;color:var(--text)}
+
+/* FALTAS */
+.faltas-row{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px;margin-bottom:8px;border:1px solid var(--border);transition:background .3s}
+.faltas-label{flex:1;font-size:13px;font-family:Syne,sans-serif;font-weight:600}
+.faltas-counter{display:flex;align-items:center;gap:8px}
+.faltas-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;font-family:Syne,sans-serif;font-weight:700;transition:.2s}
+.faltas-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.faltas-val{font-family:Syne,sans-serif;font-weight:700;font-size:14px;min-width:25px;text-align:center}
+
+/* CALC */
+.calc-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:12px}
+.calc-label{font-family:Syne,sans-serif;font-weight:700;font-size:12px;color:var(--text);margin-bottom:8px}
+.calc-input{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;color:var(--text);font-family:Syne,sans-serif;font-weight:700;font-size:14px;padding:9px;outline:none;margin-bottom:8px}
+.calc-result{background:rgba(124,107,255,.15);border-left:3px solid var(--acc);border-radius:8px;padding:12px;font-family:Syne,sans-serif;font-size:13px;color:var(--text);margin-top:10px;text-align:center}
+
+/* ADD BOX */
+.add-subject-box{background:var(--card);border:1.5px dashed var(--border);border-radius:14px;padding:18px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:14px;transition:.2s}
+.add-subject-box:hover{border-color:var(--acc)}
+.add-icon{width:37px;height:37px;border-radius:10px;background:rgba(124,107,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px}
+.add-text{font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 16px 16px;padding:24px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;border:1px solid var(--border)}
+.modal-title{font-family:Syne,sans-serif;font-weight:800;font-size:18px;margin-bottom:20px;color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:10px 20px;font-family:Syne,sans-serif;font-size:13px;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1}
+
+/* ═══ TEMAS ═══ */
+.themes-section{margin-bottom:20px}
+.themes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.theme-card{border-radius:14px;padding:14px;border:2px solid transparent;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.theme-card.active-theme{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,107,255,.2)}
+.theme-card:hover{transform:scale(1.02)}
+.theme-preview{display:flex;gap:4px;margin-bottom:8px}
+.theme-dot{width:12px;height:12px;border-radius:50%}
+.theme-name{font-family:Syne,sans-serif;font-weight:700;font-size:11px}
+.theme-sub{font-size:10px;opacity:.6;margin-top:2px}
+.theme-check{position:absolute;top:8px;right:8px;font-size:14px;opacity:0}
+.theme-card.active-theme .theme-check{opacity:1}
+
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mode-card{background:var(--card);border-radius:12px;padding:14px;border:1.5px solid var(--border);text-align:center;cursor:pointer;transition:.2s}
+.mode-card.selected{border-color:var(--acc);background:rgba(124,107,255,.08)}
+.mode-card-icon{font-size:24px;margin-bottom:6px}
+.mode-card-name{font-family:Syne,sans-serif;font-weight:700;font-size:11px}
+
+/* ═══ CHAT IA ═══ */
+.chat-intro{background:linear-gradient(135deg,rgba(124,107,255,.15),rgba(156,107,255,.08));border:1px solid rgba(124,107,255,.3);border-radius:16px;padding:18px;margin-bottom:16px;text-align:center}
+.chat-intro-icon{font-size:40px;margin-bottom:8px}
+.chat-intro-title{font-family:Syne,sans-serif;font-weight:800;font-size:16px;color:var(--text);margin-bottom:6px}
+.chat-intro-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:7px 12px;font-size:11px;font-family:Syne,sans-serif;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--acc);color:var(--acc);background:rgba(124,107,255,.08)}
+.chat-messages{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;min-height:200px;max-height:48vh;overflow-y:auto;padding:4px 0}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-avatar{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.msg.ai .msg-avatar{background:linear-gradient(135deg,var(--hero1),var(--hero2))}
+.msg.user .msg-avatar{background:var(--card2);border:1px solid var(--border)}
+.msg-bubble{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;max-width:85%;border:1px solid var(--border)}
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--hero1),var(--hero2));border-color:transparent;color:#fff}
+.msg-time{font-size:10px;color:var(--muted);margin-top:4px;text-align:right}
+.msg.user .msg-time{text-align:left}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:4px}
+.typing-dot{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:bounce .9s infinite}
+.typing-dot:nth-child(2){animation-delay:.15s}
+.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.chat-input-area{position:sticky;bottom:0;background:var(--bg);padding:12px 0 4px;transition:background .3s}
+.chat-input-row{display:flex;gap:8px;align-items:flex-end}
+.chat-textarea{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:11px 14px;outline:none;resize:none;transition:border-color .2s;min-height:44px;max-height:120px;line-height:1.4}
+.chat-textarea:focus{border-color:var(--acc)}
+.chat-send{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
+.chat-send:hover{opacity:.85}
+.chat-send:disabled{opacity:.4;cursor:default}
+.api-key-banner{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:14px;margin-bottom:16px}
+.api-key-banner p{font-size:12px;color:#fbbf24;margin-bottom:10px;line-height:1.5}
+.api-key-row{display:flex;gap:8px}
+.api-key-input{flex:1;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 12px;outline:none}
+.api-key-btn{padding:9px 14px;border-radius:10px;background:var(--yellow);border:none;color:#000;font-family:Syne,sans-serif;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.chart-container{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);margin-bottom:16px;position:relative;height:200px;transition:background .3s}
+.chart-title{font-family:Syne,sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px}
+
+/* CONFIRM DIALOG */
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px;width:100%;max-width:360px;text-align:center}
+.confirm-icon{font-size:48px;margin-bottom:12px}
+.confirm-title{font-family:Syne,sans-serif;font-weight:800;font-size:18px;color:var(--text);margin-bottom:8px}
+.confirm-msg{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:24px}
+.confirm-btns{display:flex;gap:10px}
+.confirm-yes{flex:1;padding:12px;border-radius:12px;border:none;background:var(--red);color:#fff;font-family:Syne,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.confirm-no{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:transparent;color:var(--text);font-family:Syne,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.confirm-yes.green-btn{background:var(--green);color:#000}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="profile-pic" id="profile-pic" onclick="document.getElementById('profile-modal').classList.add('open')">📸</div>
+    <div class="header-info">
+      <div class="student-name" id="student-name" onclick="document.getElementById('name-modal').classList.add('open')">Aluno(a)</div>
+      <div class="student-meta"><span id="header-meta">—</span></div>
+      <div class="streak-badge" id="streak-display">🔥 Streak: 0 dias</div>
+    </div>
+  </div>
+  <div class="motivacional" id="motivacional">💯 Você é mais forte do que pensa!</div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('resumo',this)">📊 Resumo</div>
+    <div class="tab" onclick="switchTab('notas',this)">📝 Notas</div>
+    <div class="tab" onclick="switchTab('agenda',this)">📅 Agenda</div>
+    <div class="tab" onclick="switchTab('ia',this)">🤖 IA</div>
+    <div class="tab" onclick="switchTab('config',this)">⚙️ Config</div>
+  </div>
+</div>
+
+<!-- RESUMO -->
+<div id="page-resumo" class="page active">
+  <div class="avg-hero">
+    <div class="avg-label">Média Geral</div>
+    <div class="avg-number" id="avg-geral">—</div>
+    <div class="avg-status" id="avg-status">Adicione suas notas</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Aprovadas</div>
+      <div class="stat-val" id="stat-aprov" style="color:var(--green)">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Em Risco</div>
+      <div class="stat-val" id="stat-risco" style="color:var(--red)">0</div>
+    </div>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title">📊 Notas por Matéria</div>
+    <canvas id="grafico-evolucao"></canvas>
+  </div>
+  <h3 class="sec-title">🏆 Conquistas</h3>
+  <div class="achievements-grid" id="achievements-grid">
+    <div class="achievement locked"><div class="achievement-icon">🎉</div><div class="achievement-name">Primeira 10</div><div class="achievement-desc">🔒</div></div>
+    <div class="achievement locked"><div class="achievement-icon">⭐</div><div class="achievement-name">Média 8+</div><div class="achievement-desc">🔒</div></div>
+    <div class="achievement locked"><div class="achievement-icon">🏆</div><div class="achievement-name">Tudo Aprovado</div><div class="achievement-desc">🔒</div></div>
+    <div class="achievement locked"><div class="achievement-icon">🤖</div><div class="achievement-name">IA Explorer</div><div class="achievement-desc">🔒</div></div>
+    <div class="achievement locked"><div class="achievement-icon">🔥</div><div class="achievement-name">10 Dias Streak</div><div class="achievement-desc">🔒</div></div>
+    <div class="achievement locked"><div class="achievement-icon">📚</div><div class="achievement-name">Estudioso</div><div class="achievement-desc">🔒</div></div>
+  </div>
+  <h3 class="sec-title">Resumo por Matéria</h3>
+  <div id="resumo-bars"></div>
+</div>
+
+<!-- NOTAS -->
+<div id="page-notas" class="page">
+  <div class="form-group">
+    <label class="form-label">Período letivo</label>
+    <select class="form-select" id="bim-select" onchange="renderSubjects()">
+      <option value="4">4 Bimestres</option>
+      <option value="2">2 Semestres</option>
+      <option value="3">3 Trimestres</option>
+    </select>
+  </div>
+  <div id="subjects-list"></div>
+  <div class="add-subject-box" onclick="document.getElementById('add-modal').classList.add('open')">
+    <div class="add-icon">➕</div>
+    <div class="add-text">Adicionar Matéria</div>
+  </div>
+  <button class="btn btn-pdf" onclick="exportPDF()">📄 Exportar PDF</button>
+</div>
+
+<!-- AGENDA -->
+<div id="page-agenda" class="page">
+  <h3 class="sec-title">📝 Minhas Provas</h3>
+  <div id="provas-list"><p style="color:var(--muted);text-align:center;padding:20px">Nenhuma prova cadastrada</p></div>
+  <button class="btn btn-primary" onclick="document.getElementById('prova-modal').classList.add('open')">➕ Nova Prova</button>
+  <div class="separator"></div>
+  <h3 class="sec-title">✅ Minhas Tarefas</h3>
+  <div id="tarefas-list"><p style="color:var(--muted);text-align:center;padding:20px">Nenhuma tarefa</p></div>
+  <button class="btn btn-primary" onclick="document.getElementById('tarefa-modal').classList.add('open')">➕ Nova Tarefa</button>
+  <div class="separator"></div>
+  <h3 class="sec-title">🔢 Faltas por Matéria</h3>
+  <div id="faltas-list"></div>
+  <div class="separator"></div>
+  <h3 class="sec-title">🎯 Calculadora de Nota</h3>
+  <div id="calc-container"></div>
+</div>
+
+<!-- CHAT IA -->
+<div id="page-ia" class="page">
+  <div class="chat-intro">
+    <div class="chat-intro-icon">🤖</div>
+    <div class="chat-intro-title">Tutoria com IA — Bô</div>
+    <div class="chat-intro-sub">Tire dúvidas, peça explicações e receba análise personalizada das suas notas. Powered by Claude.</div>
+  </div>
+  <div class="api-key-banner" id="api-key-banner">
+    <p>🔑 Para ativar o chat, insira sua chave de API da Anthropic. Ela fica salva só no seu dispositivo.</p>
+    <div class="api-key-row">
+      <input class="api-key-input" type="password" id="api-key-input" placeholder="sk-ant-...">
+      <button class="api-key-btn" onclick="saveApiKey()">Salvar</button>
+    </div>
+  </div>
+  <div class="quick-chips">
+    <div class="chip" onclick="sendChip(this)">📊 Analise minhas notas</div>
+    <div class="chip" onclick="sendChip(this)">🔮 Vou passar de ano?</div>
+    <div class="chip" onclick="sendChip(this)">📚 Me explica fotossíntese</div>
+    <div class="chip" onclick="sendChip(this)">🧮 Ajuda com matemática</div>
+    <div class="chip" onclick="sendChip(this)">🧠 Técnicas de memorização</div>
+    <div class="chip" onclick="sendChip(this)">📅 Como me preparar para provas</div>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg ai">
+      <div class="msg-avatar">🤖</div>
+      <div>
+        <div class="msg-bubble">Olá! Sou o Bô, sua tutora de IA 😊 Conheço todas as suas matérias e notas. Posso analisar seu desempenho, tirar dúvidas de qualquer disciplina e te ajudar a estudar melhor. Como posso te ajudar hoje?</div>
+        <div class="msg-time">agora</div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <div class="chat-input-row">
+      <textarea class="chat-textarea" id="chat-input" placeholder="Pergunte qualquer coisa..." rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
+        oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+      <button class="chat-send" id="chat-send-btn" onclick="sendMessage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIG -->
+<div id="page-config" class="page">
+  <h3 class="sec-title" style="margin-bottom:14px">👤 Perfil</h3>
+  <div class="form-group">
+    <label class="form-label">Nome do Aluno</label>
+    <input class="form-input" type="text" id="name-input" placeholder="Seu nome" oninput="saveProfile()">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Série / Ano</label>
+    <input class="form-input" type="text" id="grade-input" placeholder="ex: 1º Ano EM" oninput="saveProfile()">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Turma</label>
+    <input class="form-input" type="text" id="class-input" placeholder="ex: A" oninput="saveProfile()">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Escola</label>
+    <input class="form-input" type="text" id="school-input" placeholder="Nome da escola" oninput="saveProfile()">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Nota Mínima para Aprovação</label>
+    <input class="form-input" type="number" id="mingr-input" placeholder="6.0" min="0" max="10" step="0.1" oninput="saveProfile()">
+  </div>
+
+  <div class="separator"></div>
+  <h3 class="sec-title" style="margin-bottom:16px">🎨 Tema & Cores</h3>
+
+  <div class="form-group">
+    <label class="form-label">Modo</label>
+    <div class="mode-row">
+      <div class="mode-card selected" id="mode-dark" onclick="setMode('dark')"><div class="mode-card-icon">🌙</div><div class="mode-card-name">Escuro</div></div>
+      <div class="mode-card" id="mode-light" onclick="setMode('light')"><div class="mode-card-icon">☀️</div><div class="mode-card-name">Claro</div></div>
+    </div>
+  </div>
+
+  <label class="form-label" style="margin-bottom:12px">Paleta de Cores</label>
+  <div class="themes-grid" id="themes-grid"></div>
+
+  <div class="separator"></div>
+  <h3 class="sec-title" style="margin-bottom:14px">💾 Dados</h3>
+  <button class="btn btn-outline" onclick="exportData()">💾 Exportar Dados</button>
+  <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">📥 Importar Dados</button>
+  <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+  <button class="btn btn-danger" onclick="confirmAction('🗑️','Limpar tudo?','Todos os dados e notas serão apagados permanentemente.',()=>{localStorage.clear();location.reload()},'Limpar','Cancelar',false)">🗑️ Limpar Tudo</button>
+</div>
+
+<!-- ═══ MODAIS ═══ -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title">➕ Nova Matéria</div>
+    <div class="form-group">
+      <label class="form-label">Nome</label>
+      <input class="form-input" type="text" id="new-sub-name" placeholder="ex: Matemática">
+    </div>
+    <div class="form-label" style="margin-bottom:8px">Emoji</div>
+    <div id="emoji-picker" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px"></div>
+    <button class="btn btn-primary" onclick="addSubject()">✅ Adicionar</button>
+    <button class="btn btn-outline" onclick="document.getElementById('add-modal').classList.remove('open')">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="name-modal">
+  <div class="modal">
+    <div class="modal-title">✏️ Editar Nome</div>
+    <div class="form-group">
+      <label class="form-label">Nome Completo</label>
+      <input class="form-input" type="text" id="modal-name" placeholder="Seu nome completo">
+    </div>
+    <button class="btn btn-primary" onclick="saveName()">✅ Salvar</button>
+    <button class="btn btn-outline" onclick="document.getElementById('name-modal').classList.remove('open')">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal">
+    <div class="modal-title">📸 Foto de Perfil</div>
+    <input type="file" accept="image/*" id="profile-upload" onchange="setProfilePic(event)" style="display:none">
+    <label for="profile-upload" class="btn btn-primary" style="display:block;text-align:center;cursor:pointer">📸 Escolher Foto</label>
+    <button class="btn btn-outline" onclick="removeProfilePic()">🗑️ Remover Foto</button>
+    <button class="btn btn-outline" onclick="document.getElementById('profile-modal').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="prova-modal">
+  <div class="modal">
+    <div class="modal-title">📅 Nova Prova</div>
+    <div class="form-group">
+      <label class="form-label">Matéria</label>
+      <select class="form-select" id="prova-subject"><option value="">Selecione...</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input class="form-input" type="date" id="prova-date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Observação (opcional)</label>
+      <input class="form-input" type="text" id="prova-obs" placeholder="ex: 3 capítulos, lista 5">
+    </div>
+    <button class="btn btn-primary" onclick="addProva()">✅ Adicionar Prova</button>
+    <button class="btn btn-outline" onclick="document.getElementById('prova-modal').classList.remove('open')">Cancelar</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tarefa-modal">
+  <div class="modal">
+    <div class="modal-title">✅ Nova Tarefa</div>
+    <div class="form-group">
+      <label class="form-label">Descrição</label>
+      <input class="form-input" type="text" id="tarefa-desc" placeholder="O que você precisa fazer?">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Matéria (opcional)</label>
+      <select class="form-select" id="tarefa-subject"><option value="">Nenhuma</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Data de Entrega</label>
+      <input class="form-input" type="date" id="tarefa-date">
+    </div>
+    <button class="btn btn-primary" onclick="addTarefa()">✅ Adicionar Tarefa</button>
+    <button class="btn btn-outline" onclick="document.getElementById('tarefa-modal').classList.remove('open')">Cancelar</button>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirm-icon">⚠️</div>
+    <div class="confirm-title" id="confirm-title">Tem certeza?</div>
+    <div class="confirm-msg" id="confirm-msg">Esta ação não pode ser desfeita.</div>
+    <div class="confirm-btns">
+      <button class="confirm-no" onclick="closeConfirm()">Cancelar</button>
+      <button class="confirm-yes" id="confirm-yes-btn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// ═══════════════════════════════════════
+// DADOS & UTILS
+// ═══════════════════════════════════════
+const EMOJIS = ['📚','🧮','🔬','🌍','✏️','🎨','🏃','🎵','💻','🔭','📖','⚗️','🗺️','📐','🧬','🌱','🏛️','💬','🌊','♻️','⚖️','🏋️','🎭','🧪','📜','🌿','💡','🔐','🌐'];
+let selectedEmoji = '📚';
+let chart = null;
+let chatHistory = [];
+let isTyping = false;
+let confirmCallback = null;
+
+const MOTIVACOES = [
+  '💯 Você é mais forte do que pensa!',
+  '🚀 Cada nota é um passo rumo ao seu futuro!',
+  '🌟 Consistência bate talento quando talento não trabalha!',
+  '📈 Progresso, não perfeição — continue!',
+  '🔥 Um dia de cada vez. Você consegue!',
+  '🧠 Aprender é o superpoder que ninguém te tira!',
+  '⭐ Seu esforço de hoje é sua vitória de amanhã!'
+];
+
+// Temas de cores
+const THEMES = [
+  { id:'purple', name:'Roxo Cósmico', sub:'Clássico', c1:'#7c6bff', c2:'#9c6bff', preview:['#7c6bff','#9c6bff','#4ade80'] },
+  { id:'blue',   name:'Oceano Azul',  sub:'Sereno',   c1:'#3b82f6', c2:'#6366f1', preview:['#3b82f6','#6366f1','#34d399'] },
+  { id:'pink',   name:'Rosa Neon',    sub:'Vibrante', c1:'#ec4899', c2:'#f43f5e', preview:['#ec4899','#f43f5e','#fbbf24'] },
+  { id:'green',  name:'Verde Hacker', sub:'Fresh',    c1:'#10b981', c2:'#059669', preview:['#10b981','#059669','#34d399'] },
+  { id:'orange', name:'Laranja Solar',sub:'Energia',  c1:'#f97316', c2:'#ef4444', preview:['#f97316','#ef4444','#fbbf24'] },
+  { id:'teal',   name:'Teal Moderno', sub:'Premium',  c1:'#14b8a6', c2:'#0891b2', preview:['#14b8a6','#0891b2','#a3e635'] },
+  { id:'gold',   name:'Dourado Real', sub:'Luxo',     c1:'#d97706', c2:'#b45309', preview:['#d97706','#b45309','#4ade80'] },
+  { id:'rose',   name:'Rosa Suave',   sub:'Delicado', c1:'#fb7185', c2:'#e879f9', preview:['#fb7185','#e879f9','#67e8f9'] },
+];
+
+function getData(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function setData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.addEventListener('load',()=>{
+  buildEmojiPicker();
+  buildThemesGrid();
+  applyTheme(getData('theme',{id:'purple',c1:'#7c6bff',c2:'#9c6bff'}));
+  applyMode(getData('mode','dark'));
+  loadProfile();
+  renderSubjects();
+  renderProvas();
+  renderTarefas();
+  updateResume();
+  updateSubjectSelects();
+  checkApiKey();
+  document.getElementById('motivacional').textContent = MOTIVACOES[Math.floor(Math.random()*MOTIVACOES.length)];
+});
+
+// ═══════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════
+function switchTab(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  el.classList.add('active');
+  if(name==='resumo')updateResume();
+}
+
+// ═══════════════════════════════════════
+// CONFIRM DIALOG
+// ═══════════════════════════════════════
+function confirmAction(icon,title,msg,cb,yesLabel='Confirmar',noLabel='Cancelar',isGreen=false){
+  document.getElementById('confirm-icon').textContent=icon;
+  document.getElementById('confirm-title').textContent=title;
+  document.getElementById('confirm-msg').textContent=msg;
+  const btn=document.getElementById('confirm-yes-btn');
+  btn.textContent=yesLabel;
+  btn.className='confirm-yes'+(isGreen?' green-btn':'');
+  confirmCallback=cb;
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirm-overlay').classList.remove('open');confirmCallback=null}
+document.getElementById('confirm-yes-btn').onclick=()=>{if(confirmCallback)confirmCallback();closeConfirm()};
+
+// ═══════════════════════════════════════
+// THEMES
+// ═══════════════════════════════════════
+function buildThemesGrid(){
+  const grid=document.getElementById('themes-grid');
+  const saved=getData('theme',{id:'purple'});
+  THEMES.forEach(t=>{
+    const div=document.createElement('div');
+    div.className='theme-card'+(saved.id===t.id?' active-theme':'');
+    div.style.background=`linear-gradient(135deg,${t.c1}22,${t.c2}11)`;
+    div.style.borderColor=saved.id===t.id?t.c1:'var(--border)';
+    div.innerHTML=`
+      <div class="theme-preview">
+        ${t.preview.map(c=>`<div class="theme-dot" style="background:${c}"></div>`).join('')}
+      </div>
+      <div class="theme-name" style="color:${t.c1}">${t.name}</div>
+      <div class="theme-sub">${t.sub}</div>
+      <div class="theme-check">✓</div>`;
+    div.onclick=()=>{
+      applyTheme(t);
+      setData('theme',t);
+      buildThemesGrid();
+      showToast(`🎨 Tema "${t.name}" aplicado!`);
+    };
+    grid.appendChild(div);
+  });
+}
+
+function applyTheme(t){
+  document.documentElement.style.setProperty('--acc',t.c1);
+  document.documentElement.style.setProperty('--acc2',t.c2);
+  document.documentElement.style.setProperty('--hero1',t.c1);
+  document.documentElement.style.setProperty('--hero2',t.c2);
+}
+
+function setMode(m){
+  setData('mode',m);
+  applyMode(m);
+  document.getElementById('mode-dark').classList.toggle('selected',m==='dark');
+  document.getElementById('mode-light').classList.toggle('selected',m==='light');
+  showToast(m==='dark'?'🌙 Modo escuro ativado!':'☀️ Modo claro ativado!');
+}
+
+function applyMode(m){
+  const isDark=m==='dark';
+  document.documentElement.style.setProperty('--bg',isDark?'#0f0f13':'#f2f2f7');
+  document.documentElement.style.setProperty('--card',isDark?'#18181f':'#ffffff');
+  document.documentElement.style.setProperty('--card2',isDark?'#1e1e28':'#f0f0f5');
+  document.documentElement.style.setProperty('--text',isDark?'#f0f0ff':'#111128');
+  document.documentElement.style.setProperty('--muted',isDark?'#666':'#999');
+  document.documentElement.style.setProperty('--border',isDark?'#2a2a38':'#e0e0ec');
+  document.getElementById('mode-dark')?.classList.toggle('selected',isDark);
+  document.getElementById('mode-light')?.classList.toggle('selected',!isDark);
+}
+
+// ═══════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════
+function loadProfile(){
+  const p=getData('profile',{});
+  if(p.name){document.getElementById('student-name').textContent=p.name;document.getElementById('modal-name').value=p.name;document.getElementById('name-input').value=p.name}
+  if(p.grade)document.getElementById('grade-input').value=p.grade;
+  if(p.class)document.getElementById('class-input').value=p.class;
+  if(p.school)document.getElementById('school-input').value=p.school;
+  if(p.minGrade)document.getElementById('mingr-input').value=p.minGrade;
+  updateMeta(p);
+  if(p.pic)document.getElementById('profile-pic').innerHTML=`<img src="${p.pic}">`;
+  // streak
+  const streak=getData('streak',{count:0,last:null});
+  const today=new Date().toDateString();
+  if(streak.last!==today){
+    const yest=new Date(Date.now()-86400000).toDateString();
+    streak.count=streak.last===yest?streak.count+1:1;
+    streak.last=today;
+    setData('streak',streak);
+  }
+  document.getElementById('streak-display').textContent=`🔥 Streak: ${streak.count} dias`;
+}
+function updateMeta(p){
+  const meta=[p.grade,p.class&&`Turma ${p.class}`,p.school].filter(Boolean).join(' • ');
+  document.getElementById('header-meta').textContent=meta||'—';
+}
+function saveProfile(){
+  const p={
+    name:document.getElementById('name-input').value,
+    grade:document.getElementById('grade-input').value,
+    class:document.getElementById('class-input').value,
+    school:document.getElementById('school-input').value,
+    minGrade:parseFloat(document.getElementById('mingr-input').value)||6,
+    pic:getData('profile',{}).pic
+  };
+  setData('profile',p);
+  if(p.name)document.getElementById('student-name').textContent=p.name;
+  updateMeta(p);
+}
+function saveName(){
+  const name=document.getElementById('modal-name').value.trim();
+  if(!name)return;
+  const p=getData('profile',{});p.name=name;setData('profile',p);
+  document.getElementById('student-name').textContent=name;
+  document.getElementById('name-input').value=name;
+  document.getElementById('name-modal').classList.remove('open');
+  showToast('✅ Nome atualizado!');
+}
+function setProfilePic(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const p=getData('profile',{});p.pic=ev.target.result;setData('profile',p);
+    document.getElementById('profile-pic').innerHTML=`<img src="${ev.target.result}">`;
+    document.getElementById('profile-modal').classList.remove('open');
+    showToast('📸 Foto atualizada!');
+  };
+  r.readAsDataURL(file);
+}
+function removeProfilePic(){
+  const p=getData('profile',{});delete p.pic;setData('profile',p);
+  document.getElementById('profile-pic').textContent='📸';
+  document.getElementById('profile-modal').classList.remove('open');
+}
+
+// ═══════════════════════════════════════
+// MATÉRIAS (todas as 29 pré-carregadas)
+// ═══════════════════════════════════════
+const DEFAULT_SUBJECTS=[
+  {n:'Biologia',i:'🧬'},{n:'Inglês',i:'🌐'},{n:'Artes',i:'🎨'},{n:'Sociologia',i:'🏛️'},
+  {n:'Pens. Comp.',i:'💻'},{n:'Matemática',i:'🧮'},{n:'Português',i:'📖'},{n:'Ed. Física',i:'🏃'},
+  {n:'In. Científica',i:'🔭'},{n:'Química',i:'⚗️'},{n:'Corporeidade',i:'🧘'},{n:'Física',i:'🔬'},
+  {n:'Empreend.',i:'💡'},{n:'Meio Amb.',i:'🌿'},{n:'Rel. Etn. Rac.',i:'✊'},{n:'História',i:'📜'},
+  {n:'Redação',i:'✏️'},{n:'Ecossistema',i:'🌊'},{n:'Geografia',i:'🗺️'},{n:'Direitos Sociais',i:'⚖️'}
+];
+
+function getSubjects(){return getData('subjects',[])}
+function setSubjects(s){setData('subjects',s)}
+
+function buildEmojiPicker(){
+  const el=document.getElementById('emoji-picker');
+  el.innerHTML='';
+  EMOJIS.forEach(e=>{
+    const btn=document.createElement('button');
+    btn.textContent=e;
+    btn.style.cssText='font-size:22px;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:8px;cursor:pointer;transition:.15s';
+    btn.onclick=()=>{
+      selectedEmoji=e;
+      el.querySelectorAll('button').forEach(b=>b.style.borderColor='var(--border)');
+      btn.style.borderColor='var(--acc)';
+    };
+    el.appendChild(btn);
+  });
+}
+
+function addSubject(){
+  const name=document.getElementById('new-sub-name').value.trim();
+  if(!name)return;
+  const subs=getSubjects();
+  const bims=parseInt(document.getElementById('bim-select').value);
+  subs.push({id:Date.now(),name,icon:selectedEmoji,grades:Array(bims).fill(null),faltas:0});
+  setSubjects(subs);
+  document.getElementById('new-sub-name').value='';
+  document.getElementById('add-modal').classList.remove('open');
+  renderSubjects();updateResume();updateSubjectSelects();checkAchievements();
+  showToast('📚 Matéria adicionada!');
+}
+
+function renderSubjects(){
+  const subs=getSubjects();
+  const bims=parseInt(document.getElementById('bim-select').value);
+  const minGrade=getData('profile',{}).minGrade||6;
+  const container=document.getElementById('subjects-list');
+  container.innerHTML='';
+  if(!subs.length){container.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px">Nenhuma matéria. Adicione abaixo!</p>';return}
+  subs.forEach((sub,i)=>{
+    const avg=calcAvg(sub.grades);
+    const color=avg===null?'var(--muted)':avg>=minGrade?'var(--green)':'var(--red)';
+    const labels=bims===2?['1º Sem','2º Sem']:bims===3?['1º Tri','2º Tri','3º Tri']:['1º Bim','2º Bim','3º Bim','4º Bim'];
+    let bimInputs='';
+    for(let b=0;b<bims;b++){
+      const v=sub.grades[b];
+      const vc=v!==null&&v!==undefined?(v>=minGrade?'var(--green)':'var(--red)'):'var(--muted)';
+      bimInputs+=`<div class="bim-item">
+        <div class="bim-label">${labels[b]}</div>
+        <input class="bim-input" type="number" min="0" max="10" step="0.1"
+          value="${v!==null&&v!==undefined?v:''}" placeholder="—"
+          style="color:${vc}"
+          onchange="updateGrade(${i},${b},this.value)">
+      </div>`;
+    }
+    const card=document.createElement('div');
+    card.className='subject-card';
+    card.innerHTML=`
+      <div class="subject-header" onclick="toggleSubject(this)">
+        <div class="subject-icon">${sub.icon}</div>
+        <div class="subject-name">${sub.name}</div>
+        <div class="subject-avg" style="color:${color}">${avg!==null?avg.toFixed(1):'—'}</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="subject-body">
+        <div class="bim-grid">${bimInputs}</div>
+        <button onclick="confirmAction('🗑️','Remover ${sub.name}?','As notas desta matéria serão apagadas.',()=>{deleteSubject(${i})},'Remover','Cancelar',false)"
+          style="width:100%;padding:8px;border-radius:10px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:var(--red);cursor:pointer;font-family:Syne,sans-serif;font-size:11px;font-weight:700">
+          🗑️ Remover matéria
+        </button>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function toggleSubject(el){
+  const body=el.nextElementSibling;
+  const chev=el.querySelector('.chevron');
+  body.classList.toggle('open');
+  if(chev)chev.style.transform=body.classList.contains('open')?'rotate(180deg)':'';
+}
+
+function updateGrade(subIdx,bimIdx,val){
+  const subs=getSubjects();
+  subs[subIdx].grades[bimIdx]=val===''?null:parseFloat(val);
+  setSubjects(subs);
+  renderSubjects();updateResume();checkAchievements();
+}
+
+function deleteSubject(i){
+  const subs=getSubjects();subs.splice(i,1);setSubjects(subs);
+  renderSubjects();updateResume();updateSubjectSelects();
+  showToast('🗑️ Matéria removida');
+}
+
+function calcAvg(grades){
+  const valid=grades.filter(g=>g!==null&&g!==undefined&&g!=='');
+  if(!valid.length)return null;
+  return valid.reduce((a,b)=>a+parseFloat(b),0)/valid.length;
+}
+
+// ═══════════════════════════════════════
+// RESUMO
+// ═══════════════════════════════════════
+function updateResume(){
+  const subs=getSubjects();
+  const minGrade=getData('profile',{}).minGrade||6;
+  const avgs=subs.map(s=>calcAvg(s.grades)).filter(a=>a!==null);
+  const overall=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:null;
+  const avgEl=document.getElementById('avg-geral');
+  const statusEl=document.getElementById('avg-status');
+  if(overall!==null){
+    avgEl.textContent=overall.toFixed(1);
+    const ok=overall>=minGrade;
+    statusEl.textContent=ok?'✅ Na média — continue assim!':'⚠️ Abaixo da média — atenção!';
+    if(!ok)document.querySelector('.avg-hero').style.background='linear-gradient(135deg,#dc2626,#f87171)';
+    else document.querySelector('.avg-hero').style.background='linear-gradient(135deg,var(--hero1),var(--hero2))';
+  }else{avgEl.textContent='—';statusEl.textContent='Adicione suas notas';document.querySelector('.avg-hero').style.background='linear-gradient(135deg,var(--hero1),var(--hero2))'}
+  const aprov=subs.filter(s=>{const a=calcAvg(s.grades);return a!==null&&a>=minGrade}).length;
+  const risco=subs.filter(s=>{const a=calcAvg(s.grades);return a!==null&&a<minGrade}).length;
+  document.getElementById('stat-aprov').textContent=aprov;
+  document.getElementById('stat-risco').textContent=risco;
+  // bars
+  const barsEl=document.getElementById('resumo-bars');
+  barsEl.innerHTML='';
+  subs.forEach(s=>{
+    const avg=calcAvg(s.grades);
+    const pct=avg!==null?Math.min(100,(avg/10)*100):0;
+    const color=avg===null?'var(--acc)':avg>=minGrade?'var(--green)':'var(--red)';
+    barsEl.innerHTML+=`<div class="grade-bar-row">
+      <div class="grade-bar-label">${s.icon} ${s.name}</div>
+      <div class="grade-bar-bg"><div class="grade-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="grade-bar-val" style="color:${color}">${avg!==null?avg.toFixed(1):'—'}</div>
+    </div>`;
+  });
+  // chart
+  if(chart)chart.destroy();
+  const ctx=document.getElementById('grafico-evolucao').getContext('2d');
+  if(subs.length){
+    const topSubs=subs.slice(0,12);
+    chart=new Chart(ctx,{type:'bar',data:{
+      labels:topSubs.map(s=>s.name.length>6?s.name.substring(0,6)+'…':s.name),
+      datasets:[{data:topSubs.map(s=>calcAvg(s.grades)||0),
+        backgroundColor:topSubs.map(s=>{const a=calcAvg(s.grades);return a===null?'rgba(124,107,255,0.4)':a>=minGrade?'rgba(74,222,128,0.5)':'rgba(248,113,113,0.5)'}),
+        borderColor:topSubs.map(s=>{const a=calcAvg(s.grades);return a===null?'#7c6bff':a>=minGrade?'#4ade80':'#f87171'}),
+        borderWidth:1.5,borderRadius:5}]
+    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{min:0,max:10,grid:{color:'rgba(128,128,128,0.08)'},ticks:{color:'#888',font:{size:9}}},
+        x:{grid:{display:false},ticks:{color:'#888',font:{size:9}}}}}});
+  }
+  checkAchievements();
+}
+
+// ═══════════════════════════════════════
+// ACHIEVEMENTS
+// ═══════════════════════════════════════
+function checkAchievements(){
+  const subs=getSubjects();
+  const minGrade=getData('profile',{}).minGrade||6;
+  const avgs=subs.map(s=>calcAvg(s.grades)).filter(a=>a!==null);
+  const overall=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:null;
+  const achievements=getData('achievements',{});
+  const streak=getData('streak',{count:0}).count;
+  const checks=[
+    subs.some(s=>s.grades.some(g=>parseFloat(g)===10)),
+    overall!==null&&overall>=8,
+    subs.length>0&&subs.every(s=>{const a=calcAvg(s.grades);return a!==null&&a>=minGrade}),
+    !!achievements.ia_explorer,
+    streak>=10,
+    subs.length>=10
+  ];
+  const keys=['primeira10','media8','tudo_aprovado','ia_explorer','streak10','estudioso'];
+  const els=document.querySelectorAll('.achievement');
+  keys.forEach((k,i)=>{
+    if(checks[i]&&!achievements[k]){
+      achievements[k]=true;setData('achievements',achievements);
+      const names=['Primeira 10','Média 8+','Tudo Aprovado','IA Explorer','10 Dias Streak','Estudioso'];
+      showToast(`🏆 Conquista: ${names[i]}!`);
+    }
+    if(els[i]){
+      const unlocked=!!(checks[i]||achievements[k]);
+      els[i].classList.toggle('unlocked',unlocked);
+      els[i].classList.toggle('locked',!unlocked);
+      const desc=els[i].querySelector('.achievement-desc');
+      if(desc)desc.textContent=unlocked?'✓':'🔒';
+    }
+  });
+}
+
+// ═══════════════════════════════════════
+// PROVAS
+// ═══════════════════════════════════════
+function addProva(){
+  const sub=document.getElementById('prova-subject').value;
+  const date=document.getElementById('prova-date').value;
+  if(!sub||!date)return;
+  const provas=getData('provas',[]);
+  provas.push({id:Date.now(),subject:sub,date,obs:document.getElementById('prova-obs').value});
+  provas.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  setData('provas',provas);
+  document.getElementById('prova-modal').classList.remove('open');
+  document.getElementById('prova-obs').value='';
+  renderProvas();showToast('📅 Prova adicionada!');
+}
+function renderProvas(){
+  const provas=getData('provas',[]);
+  const el=document.getElementById('provas-list');
+  if(!provas.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px">Nenhuma prova cadastrada</p>';return}
+  el.innerHTML=provas.map((p,i)=>{
+    const d=new Date(p.date+'T12:00:00');
+    const dias=Math.ceil((d-new Date())/86400000);
+    const diasTxt=dias===0?'🔴 Hoje!':dias===1?'🟡 Amanhã!':dias<0?'Passou':dias<=3?`🟡 em ${dias} dias`:`🟢 em ${dias} dias`;
+    return `<div class="prova-card">
+      <div class="prova-date">${d.getDate()}<br><span style="font-size:10px">${d.toLocaleString('pt-BR',{month:'short'})}</span></div>
+      <div class="prova-info">
+        <div class="prova-materia">${p.subject}</div>
+        <div class="prova-dias">${diasTxt}</div>
+        ${p.obs?`<div style="font-size:11px;color:var(--muted);margin-top:2px">📌 ${p.obs}</div>`:''}
+      </div>
+      <button class="prova-del" onclick="confirmAction('🗑️','Remover prova?','A prova de ${p.subject} será removida.',()=>{deleteProva(${i})},'Remover','Cancelar',false)">🗑️</button>
+    </div>`;
+  }).join('');
+}
+function deleteProva(i){const p=getData('provas',[]);p.splice(i,1);setData('provas',p);renderProvas();showToast('🗑️ Prova removida')}
+
+// ═══════════════════════════════════════
+// TAREFAS
+// ═══════════════════════════════════════
+function addTarefa(){
+  const desc=document.getElementById('tarefa-desc').value.trim();
+  if(!desc)return;
+  const t=getData('tarefas',[]);
+  t.push({id:Date.now(),desc,subject:document.getElementById('tarefa-subject').value,date:document.getElementById('tarefa-date').value,done:false});
+  setData('tarefas',t);
+  document.getElementById('tarefa-desc').value='';
+  document.getElementById('tarefa-modal').classList.remove('open');
+  renderTarefas();showToast('✅ Tarefa adicionada!');
+}
+function renderTarefas(){
+  const tarefas=getData('tarefas',[]);
+  const el=document.getElementById('tarefas-list');
+  if(!tarefas.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px">Nenhuma tarefa</p>';return}
+  el.innerHTML=tarefas.map((t,i)=>`
+    <div class="tarefa-card ${t.done?'done':''}">
+      <div class="tarefa-check" onclick="toggleTarefa(${i})">${t.done?'✓':''}</div>
+      <div class="tarefa-info">
+        <div class="tarefa-text">${t.desc}</div>
+        ${t.subject?`<div style="font-size:11px;color:var(--acc);margin-top:2px">${t.subject}</div>`:''}
+        ${t.date?`<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR')}</div>`:''}
+      </div>
+      <button onclick="confirmAction('🗑️','Remover tarefa?','${t.desc.substring(0,30)}...',()=>{deleteTarefa(${i})},'Remover','Cancelar',false)"
+        style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px">🗑️</button>
+    </div>`).join('');
+}
+function toggleTarefa(i){const t=getData('tarefas',[]);t[i].done=!t[i].done;setData('tarefas',t);renderTarefas()}
+function deleteTarefa(i){const t=getData('tarefas',[]);t.splice(i,1);setData('tarefas',t);renderTarefas()}
+
+// ═══════════════════════════════════════
+// SELECTS + FALTAS + CALC
+// ═══════════════════════════════════════
+function updateSubjectSelects(){
+  const subs=getSubjects();
+  ['prova-subject','tarefa-subject'].forEach(id=>{
+    const el=document.getElementById(id);
+    const def=id==='tarefa-subject'?'<option value="">Nenhuma</option>':'<option value="">Selecione...</option>';
+    el.innerHTML=def+subs.map(s=>`<option value="${s.name}">${s.icon} ${s.name}</option>`).join('');
+  });
+  renderFaltas();renderCalc();
+}
+function renderFaltas(){
+  const subs=getSubjects();
+  const el=document.getElementById('faltas-list');
+  if(!subs.length){el.innerHTML='<p style="color:var(--muted);text-align:center">Nenhuma matéria cadastrada</p>';return}
+  el.innerHTML=subs.map((s,i)=>`
+    <div class="faltas-row">
+      <div class="faltas-label">${s.icon} ${s.name}</div>
+      <div class="faltas-counter">
+        <button class="faltas-btn" onclick="changeFaltas(${i},-1)">−</button>
+        <div class="faltas-val" id="faltas-val-${i}">${s.faltas||0}</div>
+        <button class="faltas-btn" onclick="changeFaltas(${i},1)">+</button>
+      </div>
+    </div>`).join('');
+}
+function changeFaltas(i,delta){
+  const subs=getSubjects();subs[i].faltas=Math.max(0,(subs[i].faltas||0)+delta);setSubjects(subs);
+  const el=document.getElementById(`faltas-val-${i}`);if(el)el.textContent=subs[i].faltas;
+}
+function renderCalc(){
+  const subs=getSubjects();
+  const el=document.getElementById('calc-container');
+  if(!subs.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="calc-card">
+    <div class="calc-label">Quanto preciso tirar no próximo período?</div>
+    <select class="calc-input" id="calc-subject">${subs.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}</select>
+    <button class="btn btn-primary" onclick="calcNeeded()" style="margin:0">Calcular 🧮</button>
+    <div class="calc-result" id="calc-result" style="display:none"></div>
+  </div>`;
+}
+function calcNeeded(){
+  const id=parseInt(document.getElementById('calc-subject').value);
+  const subs=getSubjects();const sub=subs.find(s=>s.id===id);if(!sub)return;
+  const minGrade=getData('profile',{}).minGrade||6;
+  const filled=sub.grades.filter(g=>g!==null&&g!=='');
+  const total=sub.grades.length;const remaining=total-filled.length;
+  const r=document.getElementById('calc-result');r.style.display='block';
+  if(remaining===0){const avg=calcAvg(sub.grades);r.textContent=avg>=minGrade?`✅ Já passou! Média: ${avg.toFixed(1)}`:`❌ Não passou. Média final: ${avg.toFixed(1)}`;return}
+  const sumFilled=filled.reduce((a,b)=>a+parseFloat(b),0);
+  const needed=(minGrade*total-sumFilled)/remaining;
+  r.textContent=needed<=0?'✅ Já garantiu aprovação!':needed>10?'❌ Aprovação não é mais possível com a média atual.':`📌 Precisa de pelo menos ${needed.toFixed(1)} nos ${remaining} período(s) restante(s)`;
+}
+
+// ═══════════════════════════════════════
+// EXPORT / IMPORT
+// ═══════════════════════════════════════
+function exportData(){
+  const d={subjects:getSubjects(),provas:getData('provas',[]),tarefas:getData('tarefas',[]),profile:getData('profile',{})};
+  const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meu_boletim_backup.json';a.click();
+  showToast('💾 Dados exportados!');
+}
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(d.subjects)setData('subjects',d.subjects);
+      if(d.provas)setData('provas',d.provas);
+      if(d.tarefas)setData('tarefas',d.tarefas);
+      if(d.profile)setData('profile',d.profile);
+      location.reload();
+    }catch{showToast('❌ Arquivo inválido')}
+  };
+  r.readAsText(file);
+}
+function exportPDF(){window.print()}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ═══════════════════════════════════════
+// INIT DEFAULT SUBJECTS
+// ═══════════════════════════════════════
+(function initDefault(){
+  if(!localStorage.getItem('subjects')){
+    const subs=DEFAULT_SUBJECTS.map((s,i)=>({
+      id:i+1,name:s.n,icon:s.i,grades:[null,null,null,null],faltas:0
+    }));
+    setData('subjects',subs);
+  }
+})();
+
+// ═══════════════════════════════════════
+// CHAT IA
+// ═══════════════════════════════════════
+function checkApiKey(){
+  if(localStorage.getItem('claude_api_key'))
+    document.getElementById('api-key-banner').style.display='none';
+}
+function saveApiKey(){
+  const key=document.getElementById('api-key-input').value.trim();
+  if(!key.startsWith('sk-ant-')){showToast('⚠️ Chave inválida. Começa com sk-ant-');return}
+  localStorage.setItem('claude_api_key',key);
+  document.getElementById('api-key-banner').style.display='none';
+  showToast('✅ Chave salva! Chat ativado 🤖');
+}
+function sendChip(el){
+  document.getElementById('chat-input').value=el.textContent.trim();
+  sendMessage();
+}
+function getNotesContext(){
+  const subs=getSubjects();
+  const minGrade=getData('profile',{}).minGrade||6;
+  const p=getData('profile',{});
+  let ctx=`Aluno: ${p.name||'não informado'} | ${p.grade||''} ${p.class?'Turma '+p.class:''} | Escola: ${p.school||'não informada'}\nMínima para aprovação: ${minGrade}\n\nMatérias e notas:\n`;
+  if(!subs.length)return ctx+'Nenhuma matéria cadastrada ainda.';
+  subs.forEach(s=>{
+    const avg=calcAvg(s.grades);
+    const gs=s.grades.map((g,i)=>g!==null?`P${i+1}:${g}`:`P${i+1}:—`).join(' ');
+    ctx+=`• ${s.name}: [${gs}] Média:${avg!==null?avg.toFixed(1):'—'} → ${avg===null?'sem notas':avg>=minGrade?'APROVADO':'EM RISCO'} (faltas:${s.faltas||0})\n`;
+  });
+  return ctx;
+}
+async function sendMessage(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text||isTyping)return;
+  const key=localStorage.getItem('claude_api_key');
+  if(!key){showToast('🔑 Insira sua chave de API primeiro!');return}
+  appendMessage('user',text);
+  input.value='';input.style.height='auto';
+  chatHistory.push({role:'user',content:text});
+  isTyping=true;document.getElementById('chat-send-btn').disabled=true;
+  const typingEl=appendTyping();
+  try{
+    const sys=`Você é "Bô", tutora de IA do app Meu Boletim para estudantes brasileiros. Você conhece as notas do aluno e ajuda com:
+- Análise de desempenho e previsão de aprovação
+- Dúvidas de qualquer matéria escolar
+- Estratégias de estudo e organização
+- Motivação e suporte emocional
+
+Dados atuais do aluno:
+${getNotesContext()}
+
+Responda de forma encorajadora, jovem e clara. Use emojis com moderação. Máximo 3-4 parágrafos. Seja específico com os dados quando analisar notas.`;
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:chatHistory})
+    });
+    typingEl.remove();
+    if(!resp.ok){const e=await resp.json();throw new Error(e.error?.message||'Erro na API')}
+    const data=await resp.json();
+    const reply=data.content[0].text;
+    chatHistory.push({role:'assistant',content:reply});
+    appendMessage('ai',reply);
+    const ach=getData('achievements',{});
+    if(!ach.ia_explorer){ach.ia_explorer=true;setData('achievements',ach);checkAchievements();showToast('🤖 Conquista: IA Explorer!')}
+  }catch(e){
+    typingEl.remove();
+    appendMessage('ai',`❌ ${e.message}`);
+  }
+  isTyping=false;document.getElementById('chat-send-btn').disabled=false;
+}
+function appendMessage(role,text){
+  const c=document.getElementById('chat-messages');
+  const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');div.className=`msg ${role}`;
+  div.innerHTML=`<div class="msg-avatar">${role==='ai'?'🤖':'👤'}</div><div><div class="msg-bubble">${escapeHtml(text).replace(/\n/g,'<br>')}</div><div class="msg-time">${now}</div></div>`;
+  c.appendChild(div);c.scrollTop=c.scrollHeight;return div;
+}
+function appendTyping(){
+  const c=document.getElementById('chat-messages');
+  const div=document.createElement('div');div.className='msg ai';
+  div.innerHTML=`<div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  c.appendChild(div);c.scrollTop=c.scrollHeight;return div;
+}
+function escapeHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+setTimeout(()=>{updateSubjectSelects();checkAchievements()},100);
+</script>
+</body>
+<
